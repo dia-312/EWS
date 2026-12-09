@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { WhatsAppBubble } from "@/components/storefront/whatsapp-bubble";
 import { AiAssistantEntry } from "@/components/storefront/ai-assistant";
 import { CompareTray } from "@/components/storefront/compare-tray";
 import { Footer } from "@/components/storefront/footer";
 import { Header } from "@/components/storefront/header";
 import { ContactClickTracker, PageViewTracker } from "@/components/storefront/tracker";
-import { ServiceWorkerRegister } from "@/components/storefront/pwa";
+import { InstallBubble, ServiceWorkerRegister } from "@/components/storefront/pwa";
 import { ShopHydrator } from "@/components/storefront/shop-hydrator";
 import { ShopToast } from "@/components/storefront/shop-toast";
 import { getDirection, locales } from "@/config/i18n";
@@ -89,6 +90,8 @@ export default async function StorefrontRootLayout({ children, params }: LayoutP
               {children}
             </main>
             <Footer locale={locale} store={store} settings={settings} />
+            {settings?.whatsapp && <WhatsAppBubble number={settings.whatsapp} />}
+            <InstallBubble logoUrl={store.logo_url} />
             <AiAssistantEntry />
             <CompareTray />
             <ShopToast />

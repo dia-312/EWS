@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { WhatsAppIcon } from "@/components/storefront/whatsapp-icon";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { telUrl, whatsappUrl } from "@/lib/contact";
@@ -8,6 +9,7 @@ type WhatsAppButtonProps = {
   message?: string;
   label?: string;
   className?: string;
+  /** Kept so existing callers still compile: the WhatsApp button is always green. */
   variant?: "primary" | "secondary" | "accent";
   /** The product the visitor is asking about, for the statistics. */
   productId?: string;
@@ -19,7 +21,6 @@ export function WhatsAppButton({
   message,
   label,
   className,
-  variant = "primary",
   productId,
 }: WhatsAppButtonProps) {
   const t = useTranslations("store.contact");
@@ -30,8 +31,9 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       data-contact="whatsapp"
       data-product={productId}
-      className={cn(buttonClass(variant), className)}
+      className={cn(buttonClass("primary"), "bg-whatsapp text-white hover:bg-whatsapp-dark", className)}
     >
+      <WhatsAppIcon className="size-5 shrink-0" />
       {label ?? t("whatsapp")}
     </a>
   );

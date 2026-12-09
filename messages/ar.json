@@ -1250,7 +1250,8 @@
       "clear": "مسح"
     },
     "pwa": {
-      "install": "ثبّت التطبيق"
+      "install": "ثبّت التطبيق",
+      "dismiss": "إغلاق"
     },
     "states": {
       "errorTitle": "حدث خطأ ما",

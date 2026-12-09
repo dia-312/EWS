@@ -1250,7 +1250,8 @@
       "clear": "Clear"
     },
     "pwa": {
-      "install": "Install the app"
+      "install": "Install the app",
+      "dismiss": "Close"
     },
     "states": {
       "errorTitle": "Something went wrong",
