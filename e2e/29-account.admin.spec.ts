@@ -34,6 +34,7 @@ async function changePassword(page: Page, to: string) {
 }
 
 test("a signed-in person sees their account and changes their own password", async ({ browser, baseURL }) => {
+  test.setTimeout(150_000); // several sign-ins and a password change in a row
   // the sign-in/sign-out account, in a browser of its own, so the shared admin session is untouched
   const context = await browser.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
   await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: baseURL! }]);
