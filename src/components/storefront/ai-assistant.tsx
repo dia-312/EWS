@@ -17,7 +17,7 @@ export function AiAssistantEntry() {
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-label={t("entry")}
-        className="fixed bottom-4 end-4 z-40 flex items-center gap-2 rounded-pill bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground shadow-lift ring-1 ring-white/10 transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="fixed bottom-20 end-4 z-40 flex items-center gap-2 rounded-pill bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground shadow-lift ring-1 ring-white/10 transition-transform hover:scale-[1.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <span aria-hidden>✦</span>
         <span className="hidden sm:inline">{t("entry")}</span>
