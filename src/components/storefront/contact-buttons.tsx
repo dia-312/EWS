@@ -8,7 +8,7 @@ type WhatsAppButtonProps = {
   message?: string;
   label?: string;
   className?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "accent";
   /** The product the visitor is asking about, for the statistics. */
   productId?: string;
 };
@@ -45,7 +45,7 @@ export function CallButton({
 }: {
   phone: string;
   className?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "accent";
   productId?: string;
 }) {
   const t = useTranslations("store.contact");
