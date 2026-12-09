@@ -31,7 +31,7 @@ export function ProductCard({ item, locale, currency, priority = false }: Produc
 
   return (
     <article className="lift group relative flex w-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-background shadow-card focus-within:ring-2 focus-within:ring-primary">
-      <div className="relative aspect-square overflow-hidden bg-[radial-gradient(circle_at_50%_35%,var(--background),var(--surface))]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-surface">
         {item.image_url ? (
           // Plain <img>: the files are already resized and compressed at upload.
           // eslint-disable-next-line @next/next/no-img-element
@@ -42,7 +42,7 @@ export function ProductCard({ item, locale, currency, priority = false }: Produc
             height={480}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            className={`size-full object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none ${unavailable ? "opacity-55 grayscale-[40%]" : ""}`}
+            className={`size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] motion-reduce:transition-none ${unavailable ? "opacity-55 grayscale-[40%]" : ""}`}
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted/60" aria-hidden>
@@ -69,7 +69,7 @@ export function ProductCard({ item, locale, currency, priority = false }: Produc
 
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         {item.brand_name && <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{item.brand_name}</p>}
-        <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">
+        <h3 className="line-clamp-2 text-base font-bold leading-snug">
           <Link href={`/products/${item.slug}`} className="outline-none after:absolute after:inset-0">
             {name}
           </Link>
