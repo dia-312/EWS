@@ -1,12 +1,14 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "danger" | "ghost";
+type Variant = "primary" | "secondary" | "accent" | "danger" | "ghost";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-foreground shadow-sm hover:opacity-95 hover:shadow-glow",
-  secondary: "border border-border bg-background hover:bg-surface",
+  // text-foreground is explicit: inside a dark band (footer, hero) the inherited text is light and would vanish on this light background
+  secondary: "border border-border bg-background text-foreground hover:bg-surface",
+  accent: "bg-accent text-accent-foreground shadow-sm hover:opacity-95 hover:shadow-glow",
   danger: "bg-danger text-white hover:opacity-90",
   ghost: "hover:bg-surface",
 };

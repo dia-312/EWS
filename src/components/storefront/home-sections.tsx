@@ -229,7 +229,7 @@ async function Hero({
             {t("browse")}
           </Link>
           {settings?.whatsapp && (
-            <WhatsAppButton number={settings.whatsapp} variant="secondary" className="rounded-pill px-6 py-3 text-base font-semibold" />
+            <WhatsAppButton number={settings.whatsapp} variant="accent" className="rounded-pill px-6 py-3 text-base font-semibold ring-1 ring-white/20" />
           )}
         </div>
         {categories.length > 0 && (

@@ -45,8 +45,9 @@ export function InstallButton() {
 
   return (
     <Button
-      variant="secondary"
+      variant="accent"
       size="sm"
+      className="rounded-pill ring-1 ring-white/25"
       data-install-app
       onClick={async () => {
         await prompt.prompt();
