@@ -15,6 +15,9 @@ export function ServiceWorkerRegister() {
   return null;
 }
 
+/** Fired once the browser prompt was used, so the footer button and the bubble both go away. */
+const PROMPT_USED = "ews-install-prompt-used";
+
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /**
@@ -35,9 +38,11 @@ export function InstallButton() {
     }
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
+    window.addEventListener(PROMPT_USED, onInstalled);
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener(PROMPT_USED, onInstalled);
     };
   }, []);
 
@@ -52,8 +57,8 @@ export function InstallButton() {
       onClick={async () => {
         await prompt.prompt();
         await prompt.userChoice;
-        // the browser allows one prompt per event
-        setPrompt(null);
+        // the browser allows one prompt per event: hide every install button
+        window.dispatchEvent(new Event(PROMPT_USED));
       }}
     >
       {t("install")}
@@ -90,9 +95,11 @@ export function InstallBubble({ logoUrl }: { logoUrl?: string | null }) {
     }
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
+    window.addEventListener(PROMPT_USED, onInstalled);
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener(PROMPT_USED, onInstalled);
     };
   }, []);
 
@@ -114,7 +121,7 @@ export function InstallBubble({ logoUrl }: { logoUrl?: string | null }) {
         onClick={async () => {
           await prompt.prompt();
           await prompt.userChoice;
-          setPrompt(null);
+          window.dispatchEvent(new Event(PROMPT_USED));
         }}
         aria-label={t("install")}
         title={t("install")}

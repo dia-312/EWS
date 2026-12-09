@@ -54,11 +54,15 @@ test.describe("installable app", () => {
       (event as unknown as { userChoice: Promise<{ outcome: string }> }).userChoice = Promise.resolve({ outcome: "accepted" });
       window.dispatchEvent(event);
     });
-    const button = page.getByRole("button", { name: "Install the app" });
+    // the footer button and the floating bubble both appear
+    const button = page.locator("[data-install-app]");
+    const bubble = page.locator("[data-install-bubble] button").first();
     await expect(button).toBeVisible();
+    await expect(bubble).toBeVisible();
     await button.click();
     await expect.poll(() => page.evaluate(() => (window as unknown as { prompted?: boolean }).prompted)).toBe(true);
     await expect(page.locator("[data-install-app]")).toHaveCount(0);
+    await expect(page.locator("[data-install-bubble]")).toHaveCount(0);
   });
 });
 
