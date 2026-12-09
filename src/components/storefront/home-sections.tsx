@@ -270,20 +270,26 @@ function CategoriesSection({
             <li key={category.id}>
               <Link
                 href={`/categories/${category.slug}`}
-                className="lift group flex h-full flex-col items-center gap-3 rounded-2xl border border-border/80 bg-gradient-to-b from-background to-primary-soft p-6 text-center shadow-card focus-visible:outline-2 focus-visible:outline-primary"
+                className="lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-background shadow-card focus-visible:outline-2 focus-visible:outline-primary"
               >
-                {category.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={category.image_url} alt="" width={128} height={128} loading="lazy" className="size-16 rounded-full object-cover ring-4 ring-primary-soft transition-transform duration-300 group-hover:scale-110" />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="flex size-16 items-center justify-center rounded-full bg-primary-tint text-2xl font-extrabold text-primary ring-4 ring-primary-soft transition-transform duration-300 group-hover:scale-110"
-                  >
-                    {name.slice(0, 1)}
-                  </span>
-                )}
-                <span className="font-semibold leading-snug">{name}</span>
+                <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-tint to-primary-soft">
+                  {category.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={category.image_url}
+                      alt=""
+                      width={640}
+                      height={480}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
+                    />
+                  ) : (
+                    <span aria-hidden className="flex size-full items-center justify-center text-6xl font-extrabold text-primary/80">
+                      {name.slice(0, 1)}
+                    </span>
+                  )}
+                </div>
+                <span className="px-3 py-3.5 text-center text-base font-bold leading-snug">{name}</span>
               </Link>
             </li>
           );
